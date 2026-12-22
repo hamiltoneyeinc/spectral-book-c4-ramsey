@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "witnesses": [
+    {
+      "id": "c4_b21_n31",
+      "family": "c4_book",
+      "m": 4,
+      "s": 21,
+      "statement": "R(C_4, B_21) >= 32",
+      "construction": "ER(5) polarity graph",
+      "vertices": 31,
+      "edges": 90,
+      "max_red_cn": 1,
+      "max_blue_cn": 20,
+      "deg_range": [
+        5,
+        6
+      ],
+      "path": "witnesses/c4_book_21_lower_32.g6",
+      "sha256": "60f27a91f5e7385e5a840b3729cc31184bf44a17e4af7e7a880c6e1583796f8f"
+    },
+    {
+      "id": "c4_b29_n41",
+      "family": "c4_book",
+      "m": 4,
+      "s": 29,
+      "statement": "R(C_4, B_29) >= 42",
+      "construction": "PG(2,7) polarity deletion",
+      "vertices": 41,
+      "edges": 129,
+      "max_red_cn": 1,
+      "max_blue_cn": 28,
+      "deg_range": [
+        6,
+        8
+      ],
+      "path": "witnesses/c4_book_29_lower_42.g6",
+      "sha256": "70ee924f4b1c009b1b30500039f7b41c4fee8a10eacdf624b836bc3af6dc4018"
+    },
+    {
+      "id": "c4_b30_n42",
+      "family": "c4_book",
+      "m": 4,
+      "s": 30,
+      "statement": "R(C_4, B_30) >= 43",
+      "construction": "PG(2,7) polarity deletion",
+      "vertices": 42,
+      "edges": 132,
+      "max_red_cn": 1,
+      "max_blue_cn": 29,
+      "deg_range": [
+        6,
+        7
+      ],
+      "path": "witnesses/c4_book_30_lower_43.g6",
+      "sha256": "4d84579b5e44ceb616a7fb96fdb02210ec3cebb91d027cc12a86be062675db24"
+    },
+    {
+      "id": "c4_b31_n43",
+      "family": "c4_book",
+      "m": 4,
+      "s": 31,
+      "statement": "R(C_4, B_31) >= 44",
+      "construction": "PG(2,7) polarity deletion",
+      "vertices": 43,
+      "edges": 138,
+      "max_red_cn": 1,
+      "max_blue_cn": 30,
+      "deg_range": [
+        6,
+        8
+      ],
+      "path": "witnesses/c4_book_31_lower_44.g6",
+      "sha256": "a96e2402b29ce0e3d42cc5c07a9bca30a5c9af49288144eca98f5869c6925c12"
+    },
+    {
+      "id": "c4_b32_n44",
+      "family": "c4_book",
+      "m": 4,
+      "s": 32,
+      "statement": "R(C_4, B_32) >= 45",
+      "construction": "PG(2,7) polarity deletion",
+      "vertices": 44,
+      "edges": 142,
+      "max_red_cn": 1,
+      "max_blue_cn": 31,
+      "deg_range": [
+        6,
+        8
+      ],
+      "path": "witnesses/c4_book_32_lower_45.g6",
+      "sha256": "14de548c53cfd11fd5e339a2a14dd7f07ccf14e8a3fea5391b024d3281eb7853"
+    },
+    {
+      "id": "c4_b33_n45",
+      "family": "c4_book",
+      "m": 4,
+      "s": 33,
+      "statement": "R(C_4, B_33) >= 46",
+      "construction": "PG(2,7) polarity deletion",
+      "vertices": 45,
+      "edges": 149,
+      "max_red_cn": 1,
+      "max_blue_cn": 32,
+      "deg_range": [
+        6,
+        8
+      ],
+      "path": "witnesses/c4_book_33_lower_46.g6",
+      "sha256": "9df304a3b55739063652996b9767f9c405099c151eff6c2e787d9819e12ff031"
+    },
+    {
+      "id": "b13_18_n62",
+      "family": "book",
+      "m": 13,
+      "s": 18,
+      "statement": "R(B_13, B_18) >= 63",
+      "construction": "cyc_31_31 orbit graph",
+      "vertices": 62,
+      "edges": 868,
+      "max_red_cn": 12,
+      "max_blue_cn": 17,
+      "deg_range": [
+        27,
+        29
+      ],
+      "path": "witnesses/book_13_18_lower_63.g6",
+      "sha256": "3bf9c995858deb8a6de8a9fd3e00339033defb77f4073cc7edd8699136a92fb4"
+    },
+    {
+      "id": "b14_20_n68",
+      "family": "book",
+      "m": 14,
+      "s": 20,
+      "statement": "R(B_14, B_20) >= 69",
+      "construction": "PairSwap4_Z17 orbit graph",
+      "vertices": 68,
+      "edges": 1037,
+      "max_red_cn": 13,
+      "max_blue_cn": 19,
+      "deg_range": [
+        30,
+        31
+      ],
+      "path": "witnesses/book_14_20_lower_69.g6",
+      "sha256": "c394b0ecc5a838fbe38320624c3acc7c59b81957625b3453060cdf7c8786d14d"
+    },
+    {
+      "id": "b15_20_n70",
+      "family": "book",
+      "m": 15,
+      "s": 20,
+      "statement": "R(B_15, B_20) >= 71",
+      "construction": "cyc_35_35 orbit graph",
+      "vertices": 70,
+      "edges": 1120,
+      "max_red_cn": 14,
+      "max_blue_cn": 19,
+      "deg_range": [
+        31,
+        33
+      ],
+      "path": "witnesses/book_15_20_lower_71.g6",
+      "sha256": "00386ec2c5ae60b920f7d1afac8b264bf7754044f1250aa6851a222b3665d32b"
+    },
+    {
+      "id": "b16_22_n76",
+      "family": "book",
+      "m": 16,
+      "s": 22,
+      "statement": "R(B_16, B_22) >= 77",
+      "construction": "cyc_38_38 orbit graph",
+      "vertices": 76,
+      "edges": 1311,
+      "max_red_cn": 15,
+      "max_blue_cn": 21,
+      "deg_range": [
+        34,
+        35
+      ],
+      "path": "witnesses/book_16_22_lower_77.g6",
+      "sha256": "68cf58fc1a9cf585253f5000c814f0c2f04fde281ec499442c3d6643c5124045"
+    },
+    {
+      "id": "b18_23_n82",
+      "family": "book",
+      "m": 18,
+      "s": 23,
+      "statement": "R(B_18, B_23) >= 83",
+      "construction": "cyc_41_41 orbit graph",
+      "vertices": 82,
+      "edges": 1558,
+      "max_red_cn": 17,
+      "max_blue_cn": 22,
+      "deg_range": [
+        38,
+        38
+      ],
+      "path": "witnesses/book_18_23_lower_83.g6",
+      "sha256": "895e89ac512c10e8dce5dae738790074def579b67c64e5ff871cfdb11e82500d"
+    },
+    {
+      "id": "b18_24_n84",
+      "family": "book",
+      "m": 18,
+      "s": 24,
+      "statement": "R(B_18, B_24) >= 85",
+      "construction": "PairSwap4_Z21 orbit graph",
+      "vertices": 84,
+      "edges": 1617,
+      "max_red_cn": 17,
+      "max_blue_cn": 23,
+      "deg_range": [
+        38,
+        39
+      ],
+      "path": "witnesses/book_18_24_lower_85.g6",
+      "sha256": "c53cff1f837a2af81b12e48b725f00461128da6ec344c54e3f14cc80a78186a1"
+    }
+  ]
+}

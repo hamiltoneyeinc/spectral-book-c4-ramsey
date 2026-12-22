@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-22T16:33:07+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "standard_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_count": 0,
+  "admit_count": 0,
+  "native_decide_count": 0,
+  "custom_axiom_count": 0,
+  "warning_count": 0,
+  "leanchecker_all_rc0": true,
+  "ext3_independent_recompile_verified": true,
+  "leaps_adapters_leanchecker_verified": true,
+  "counts": {
+    "exact_values": 11,
+    "strict_upper_improvements": 47,
+    "c4_book_width1_windows": 3,
+    "lean_upper_bounds_total": 50,
+    "lean_exact_equalities": 3,
+    "gap5_upper_bounds": 37,
+    "gap6_even_upper_bounds": 7,
+    "c4_book_upper_bounds": 6,
+    "explicit_witnesses": 12,
+    "external_credited_exact_witnesses": 2,
+    "leaps_catalogued_certificates": 4
+  },
+  "exact_values": [
+    "R(B_8, B_13) = 43",
+    "R(B_10, B_15) = 51",
+    "R(B_13, B_18) = 63",
+    "R(B_15, B_20) = 71",
+    "R(B_18, B_23) = 83",
+    "R(B_14, B_20) = 69",
+    "R(B_16, B_22) = 77",
+    "R(B_18, B_24) = 85",
+    "R(C_4, B_29) = 42",
+    "R(C_4, B_30) = 43",
+    "R(C_4, B_31) = 44"
+  ],
+  "leaps_head_sha_checked": "85d33939f3f76471a928050bd7bbcef44fa7804c",
+  "lakefile_sha256": "37a9b07620b7c0dd9f47a0156cb7df252db146ccb3843012f6824c2c81eaf613",
+  "lean_files": [
+    {
+      "path": "lean/UniversalRamsey.lean",
+      "role": "base",
+      "bytes": 70698,
+      "sha256": "5df0aea4ed38104800c819053a265e9c26f384b53c2488860f9122b8355abc73"
+    },
+    {
+      "path": "lean/BurndownWeapons.lean",
+      "role": "base",
+      "bytes": 41592,
+      "sha256": "d7332b07c3fe06c19ef12e0085e6ed3a713846334f4672a3b9962185f6249fc0"
+    },
+    {
+      "path": "lean/Gap5RegularScout.lean",
+      "role": "base",
+      "bytes": 17233,
+      "sha256": "6d185ceecf86f8f0f2d84db8fca8576e5073dc982d3553cf718e64125ec85ee5"
+    },
+    {
+      "path": "lean/C4Book29_30.lean",
+      "role": "c4_book",
+      "bytes": 26897,
+      "sha256": "dbfe84b2c5644f986fdd717a4b35486ca5981f6c1cda9a2ae1dcb9919b21d1d8"
+    },
+    {
+      "path": "lean/C4Book31_32.lean",
+      "role": "c4_book",
+      "bytes": 56325,
+      "sha256": "ccee13b125fab9a16d72c16a81c830219d0c09e0e048118c0cc7b0de5d83fa86"
+    },
+    {
+      "path": "lean/C4Book32_33_21.lean",
+      "role": "c4_book",
+      "bytes": 80286,
+      "sha256": "78e51803bf210d176cc23499a2ef650b4f23ecaf82fc3c9714919a3aa6f53aa2"
+    },
+    {
+      "path": "lean/Gap6ClosureEven.lean",
+      "role": "gap6_even",
+      "bytes": 74179,
+      "sha256": "a214d56216a2af907ffd6edbb5bc23aa6a83a935d2fc1a8c706d3c6b712aa90e"
+    },
+    {
+      "path": "lean/Gap6ClosureEvenExt.lean",
+      "role": "gap6_even",
+      "bytes": 152418,
+      "sha256": "7d99b2e6bc877a90ff0d52d5655fe2fe55a655b433584c2b5df5a59e89b60d19"
+    },
+    {
+      "path": "lean/Gap5ClosureEven.lean",
+      "role": "gap5",
+      "bytes": 74509,
+      "sha256": "0f9377884191c473f0539028c65a6cf0b848a2ee39723c063ed677007a59049c"
+    },
+    {
+      "path": "lean/Gap5ClosureOdd.lean",
+      "role": "gap5",
+      "bytes": 138232,
+      "sha256": "1b8236d609ab269e5f3cf7a8cb4d5b742f7292bd82b51cb2406a350071807efb"
+    },
+    {
+      "path": "lean/Gap5ClosureOddExt.lean",
+      "role": "gap5",
+      "bytes": 154375,
+      "sha256": "457c5023603e12a54b72217ff2246a9ebdaa8b5b816500e18c35b8ffe474351e"
+    },
+    {
+      "path": "lean/Gap5ClosureExt2.lean",
+      "role": "gap5",
+      "bytes": 122957,
+      "sha256": "1b7c2bb279b4472c75628e6c38ce674d03305608b90687d89e3474ae00e9a39d"
+    },
+    {
+      "path": "lean/Gap5ClosureExt3.lean",
+      "role": "gap5",
+      "bytes": 143076,
+      "sha256": "a8e82a678ce498abb34e0fc1e17119bbf269254ee14481b20d4d337ca7f5dfc3"
+    }
+  ],
+  "leaps_adapter_files": [
+    {
+      "path": "leaps_certificates/Gap5EvenLeapsAdapter.lean",
+      "role": "leaps_adapter",
+      "bytes": 2742,
+      "sha256": "c6dd6f763262011ecce8bdd17ee81c8574636fef7069978341c31d5a11343789"
+    },
+    {
+      "path": "leaps_certificates/Gap5OddLeapsAdapter.lean",
+      "role": "leaps_adapter",
+      "bytes": 2736,
+      "sha256": "24a47ecb397bca0718726c0ba1e720f8f52febea38a42aa02b5f4e98f8c1e9e7"
+    }
+  ],
+  "witness_count": 12,
+  "pdf_pages": 10
+}

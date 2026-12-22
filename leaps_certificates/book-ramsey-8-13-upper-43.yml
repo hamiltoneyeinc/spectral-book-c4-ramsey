@@ -1,0 +1,15 @@
+constant: book-ramsey-8-13
+bound: upper
+value: 43
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Gap5EvenLeapsAdapter
+  theorem: LeapsInBounds.Proofs.Gap5EvenLeapsAdapter.r_b8_b13_le_43
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-22
+notes: >-
+  Pure-kernel Lean 4.33.1 proof proving LeapsInBounds.BookRamsey.UpperBound using standard axioms only
+  (leanchecker exit 0). Checked against leaps-in-bounds HEAD 85d33939f3f7 as of 2026-12-22;
+  no prior upper bound <= 43 found. Prior upper bound 44 (rousseau-sheehan-1978); matches laserbear 42-vertex witness (2026-12-18) to establish R(B_8, B_13) = 43. AI assistance used during Lean proof formalization.
