@@ -1,6 +1,7 @@
 # Exact Book and Quadrilateral-Book Ramsey Numbers via Spectral Moment Obstructions and Formal Verification
 
 **Author:** Christopher Hamilton (ORCID: `0009-0007-5367-8615`)  
+**Zenodo Permanent Archive:** [doi:10.5281/zenodo.25536723](https://doi.org/10.5281/zenodo.25536723) (Concept DOI: `10.5281/zenodo.25536722`) | **Summary Page:** [hamiltoneyeinc.github.io](https://hamiltoneyeinc.github.io/posts/spectral-book-c4-ramsey-20261222/) | **`leaps-in-bounds` PRs:** [#692](https://github.com/daniel-munro/leaps-in-bounds/pull/692), [#693](https://github.com/daniel-munro/leaps-in-bounds/pull/693)  
 **Manuscript:** [10-page Preprint PDF](paper/main.pdf) | [LaTeX Source](paper/main.tex) | [Zenodo Metadata](zenodo.json) | [MIT License](LICENSE) | [Verification Receipt](receipts/verification_receipt.json) | [Figure Generator](scripts/build_figures.py)
 
 ## Summary
@@ -46,6 +47,8 @@ A 10-page mathematical preprint, ten Lean 4.33.1 formal proof modules (plus thre
   author = {Hamilton, Christopher},
   title  = {Exact Book and Quadrilateral-Book Ramsey Numbers via Spectral Moment Obstructions and Formal Verification},
   year   = {2026},
-  note   = {Preprint and Lean 4.33.1 formal verification archive; Zenodo DOI pending release}
+  doi    = {10.5281/zenodo.25536723},
+  url    = {https://doi.org/10.5281/zenodo.25536723},
+  note   = {Preprint and Lean 4.33.1 formal verification archive}
 }
 ```
