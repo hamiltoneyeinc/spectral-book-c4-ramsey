@@ -2,13 +2,26 @@
   "title": "Exact Book and Quadrilateral-Book Ramsey Numbers via Spectral Moment Obstructions and Formal Verification",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "description": "Version 1.1.0 priority update of a 10-page mathematical preprint, ten Lean 4.33.1 formal proof modules (plus three shared base modules and two leaps-in-bounds adapter modules; zero sorry, leanchecker exit 0, standard axioms only), twelve dual-verified graph6 witness graphs, and standalone verification scripts establishing nine new exact Ramsey numbers (plus two independent derivations of R(B_8, B_13) = 43 and R(B_10, B_15) = 51, previously established fifteen hours earlier by latenights054, DOI 10.5281/zenodo.25510270, using lower witnesses of laserbear), forty-five new unconditional strict upper-bound improvements (plus two independent gap-five bounds), and fifty machine-checked Lean 4.33.1 upper bounds across gap-five books, even gap-six books, and quadrilateral-book graphs. Subsequent to v1.0.0, Adam Henriksson (DOIs 10.5281/zenodo.25566031 and 10.5281/zenodo.25566059) paired seventeen new cyclic lower witnesses with our upper bounds to close seventeen additional exact book Ramsey numbers.",
+  "version": "1.2.0",
+  "publication_date": "2026-12-26",
+  "description": "Version 1.2.0 (December 26, 2026) prior-art and attribution update of our mathematical preprint, ten Lean 4.33.1 formal proof modules (plus three shared base modules and two leaps-in-bounds adapter modules; zero sorry, leanchecker exit 0, standard axioms only), twelve dual-verified graph6 witness graphs, and standalone verification scripts supplying 50 machine-checked Lean 4.33.1 upper bounds across gap-five books, even gap-six books, and quadrilateral-book graphs. Following correspondence from Luis Boza Prieto regarding his August 24, 2026 preprint 'On Quadrilateral-Book Ramsey Numbers' (DOI 10.5281/zenodo.22086492), counts are reconciled to 7 new exact Ramsey values (6 solo off-diagonal book values plus R(C_4, B_31) = 44 closing Boza's [44, 45]; Chen and Zhong later independently claimed = 44, unrefereed) plus 4 independent exact confirmations (R(B_8, B_13) = 43 and R(B_10, B_15) = 51 credited to latenights054 DOI 10.5281/zenodo.25510270 with laserbear witnesses; R(C_4, B_29) = 42 and R(C_4, B_30) = 43 credited to Boza Cor. 5.2), and 43 new unconditional strict upper-bound improvements at release (35 gap-five + 7 even gap-six + 1 C_4-book B_31). Also credits suitedaces, Waddle, and Jain alongside Boza Cor. 3.2 for implying R(C_4, B_32) <= 46, retires R(C_4, B_21) in {32, 33} as weaker than Boza's exact 32, corrects both Henriksson bibliography titles (DOIs 10.5281/zenodo.25566031 and 10.5281/zenodo.25566059; 17 downstream paired exact closures leaving 19 upper-only orders), and updates Figure 1 and the visual proof card. All Lean 4 source files, witness graphs, verifiers, and legacy receipts/verification_receipt.json remain byte-identical to v1.0.0 and v1.1.0.",
   "creators": [
     {
       "name": "Hamilton, Christopher",
       "orcid": "0009-0007-5367-8615",
       "affiliation": "Independent Researcher"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22086492",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/hamiltoneyeinc/spectral-book-c4-ramsey/tree/v1.2.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
     }
   ],
   "keywords": [

@@ -1,0 +1,26 @@
+{
+  "schema": "attribution-update-receipt/v1",
+  "version": "1.2.0",
+  "date": "2026-12-26",
+  "zenodo_version_doi": "10.5281/zenodo.25657400",
+  "zenodo_concept_doi": "10.5281/zenodo.25536722",
+  "supersedes_versions": [
+    "1.0.0 (10.5281/zenodo.25536723)",
+    "1.1.0 (10.5281/zenodo.25579406)"
+  ],
+  "frozen_legacy_receipt": "receipts/verification_receipt.json",
+  "frozen_proofs_byte_identical": true,
+  "pdf_pages": 12,
+  "primary_prior_art_cited": "L. Boza, On Quadrilateral-Book Ramsey Numbers, Zenodo 10.5281/zenodo.22086492 (2026-08-24)",
+  "headline_counts": {
+    "lean_upper_bounds_total": 50,
+    "new_strict_upper_improvements_at_release": 43,
+    "original_exact_table_advances": 7,
+    "original_exact_table_confirmations": 4,
+    "henriksson_downstream_paired_exact": 17,
+    "priority_bearing_exact_after_henriksson": 24,
+    "remaining_upper_only_after_henriksson": 19,
+    "archived_witnesses": 12
+  },
+  "notes": "Supersedes historical headline counts (11/47) and legacy pdf_pages in frozen receipts/verification_receipt.json. All Lean modules, adapters, witnesses, and verify_all.py remain byte-identical to v1.0.0."
+}

@@ -29,54 +29,59 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title{Exact Book and Quadrilateral-Book Ramsey Numbers via Spectral Moment Obstructions and Formal Verification}
-\author{Christopher Hamilton\thanks{ORCID: 0009-0007-5367-8615. Independent researcher, Plant City, Florida, USA.}}
-\date{December 22, 2026 (v1.1.0, revised December 23, 2026)}
+\author{Christopher Hamilton\thanks{ORCID: 0009-0007-5367-8615. Independent researcher, Plant City, Florida, USA. Version~\texttt{v1.2.0}: DOI~\texttt{10.5281/zenodo.25657400} (Concept DOI~\texttt{10.5281/zenodo.25536722}).}}
+\date{December 22, 2026 (v1.2.0, revised December 26, 2026)}
 
 \begin{document}
 \sloppy
 \maketitle
 
 \begin{abstract}
-We determine nine new exact Ramsey numbers (plus two independent derivations of $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$, previously established fifteen hours earlier by \texttt{latenights054}, DOI~\texttt{10.5281/\allowbreak zenodo.25510270}, using lower-bound witnesses of \texttt{laserbear}), establish forty-five new unconditional strict upper-bound improvements (plus two independent gap-five upper bounds), and verify fifty upper bounds in Lean~4.33.1 (using only the three standard axioms and checked by \texttt{leanchecker}) across gap-five books, even gap-six books, and quadrilateral-book graphs. For off-diagonal book graphs $B_n = K_2 + \overline{K_n}$ at gap five, we prove $R(B_m, B_{m+5}) \le 4m + 11$ for $m \in \{7, 8, 9, 10, 13, 15\}$ and all thirty-one integers $17 \le m \le 50$ for which $4m + 20$ is not a perfect square, improving the classical Rousseau--Sheehan bound $4m + 12$ in thirty-five new cases (thirty-seven total including $m \in \{8, 10\}$) and determining the three new exact values $R(B_{13}, B_{18}) = 63$, $R(B_{15}, B_{20}) = 71$, and $R(B_{18}, B_{23}) = 83$ alongside independent proofs of $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$. For even gap six, we prove $R(B_m, B_{m+6}) \le 4m + 13$ for $m \in \{12, 14, 16, 18, 20, 22, 28\}$, improving $4m + 14$ in seven cases and determining $R(B_{14}, B_{20}) = 69$, $R(B_{16}, B_{22}) = 77$, and $R(B_{18}, B_{24}) = 85$ via explicit orbit-structured witnesses. For quadrilateral-book numbers, self-contained Mathlib-only Lean proofs without external star-Ramsey axioms prove the three new exact values $R(C_4, B_{29}) = 42$, $R(C_4, B_{30}) = 43$, and $R(C_4, B_{31}) = 44$, together with three self-contained width-one windows $R(C_4, B_{32}) \in \{45, 46\}$ (improving the survey-derived bound $47$ and matching the iterated-star consequence of $R(C_4, K_{1,39}) = 46$), $R(C_4, B_{33}) \in \{46, 47\}$, and $R(C_4, B_{21}) \in \{32, 33\}$.
+We supply fifty machine-checked upper bounds in Lean~4.33.1 (using only the three standard axioms and checked by \texttt{leanchecker}) across gap-five books, even gap-six books, and quadrilateral-book graphs. Within the literature and repositories surveyed through December~25, 2026, forty-three of these fifty Lean upper bounds represent new unconditional strict upper-bound improvements at release, yielding seven new exact Ramsey advances---six solo off-diagonal book values plus $R(C_4, B_{31}) = 44$---together with four independent confirmations of earlier exact results: $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ (established fifteen hours earlier by \texttt{latenights054}, DOI~\texttt{10.5281/\allowbreak zenodo.25510270}, with \texttt{laserbear}'s lower witnesses), and $R(C_4, B_{29}) = 42$ and $R(C_4, B_{30}) = 43$ (established four months earlier by Luis Boza, August~24, 2026, DOI~\texttt{10.5281/\allowbreak zenodo.22086492}, Corollary~5.2). For off-diagonal book graphs $B_n = K_2 + \overline{K_n}$ at gap five, we prove $R(B_m, B_{m+5}) \le 4m + 11$ for $m \in \{7, 8, 9, 10, 13, 15\}$ and all thirty-one integers $17 \le m \le 50$ for which $4m + 20$ is not a perfect square, improving the classical Rousseau--Sheehan bound $4m + 12$ in thirty-five new cases (thirty-seven total including $m \in \{8, 10\}$) and determining the three new exact values $R(B_{13}, B_{18}) = 63$, $R(B_{15}, B_{20}) = 71$, and $R(B_{18}, B_{23}) = 83$. For even gap six, we prove $R(B_m, B_{m+6}) \le 4m + 13$ for $m \in \{12, 14, 16, 18, 20, 22, 28\}$, improving $4m + 14$ in seven new cases and determining $R(B_{14}, B_{20}) = 69$, $R(B_{16}, B_{22}) = 77$, and $R(B_{18}, B_{24}) = 85$ via explicit orbit-structured witnesses; Adam Henriksson subsequently paired seventeen cyclic lower witnesses with our upper bounds to close seventeen additional exact book values. For quadrilateral-book numbers, self-contained Mathlib-only Lean proofs without external star-Ramsey axioms prove the new strict upper bound $R(C_4, B_{31}) \le 44$, closing Boza's interval $[44, 45]$ to $R(C_4, B_{31}) = 44$ (with Boza's Corollary~4.4 lower bound confirmed by our $43$-vertex $\mathrm{PG}(2,7)$ witness; later also claimed independently by Chen and Zhong, unrefereed), alongside independent Lean confirmations of Boza's $R(C_4, B_{29}) = 42$, $R(C_4, B_{30}) = 43$, $R(C_4, B_{32}) \in \{45, 46\}$ (previously implied via Boza Corollary~3.2 and unrefereed proofs of $R(C_4, K_{1,39}) = 46$ by \texttt{suitedaces}, Waddle, and Jain), and $R(C_4, B_{33}) \in \{46, 47\}$, plus the self-contained bracket $R(C_4, B_{21}) \in \{32, 33\}$ (strictly weaker than Boza's exact $R(C_4, B_{21}) = 32$).
 \end{abstract}
 
 \section{Introduction}
 
 Let $B_n = K_2 + \overline{K_n}$ denote the book graph with $n$ pages, consisting of $n$ triangles sharing a single base edge, and let $C_4$ denote the four-cycle. For graphs $G$ and $H$, the two-color Ramsey number $R(G, H)$ is the least positive integer $N$ such that every red-blue edge coloring of the complete graph $K_N$ contains either a red copy of $G$ or a blue copy of $H$. Equivalently, a $(B_m, B_n)$-free coloring on $N$ vertices is a graph in which every edge has fewer than $m$ common neighbors and every non-edge has fewer than $n$ common non-neighbors, while a $(C_4, B_n)$-free coloring has at most one common neighbor for every pair of distinct vertices and fewer than $n$ common non-neighbors for every non-edge.
 
-Despite decades of progress on diagonal and small-gap book Ramsey numbers \cite{RoS1,NiRo3,LidMPV,We2,DaiLin2026,ChungWesley2026} and quadrilateral-book Ramsey numbers \cite{FRS7,LiLP,BoRa}, sharp gaps persist right at the transition between algebraic polarity or Paley constructions and irregular extremal colorings. In the off-diagonal book regime $R(B_m, B_{m+d})$ with $d \in \{5, 6\}$, the classical upper bound of Rousseau and Sheehan \cite{RoS1}, $R(B_m, B_n) \le 2(m + n + 1)$ whenever $2(m + n) + 1 > (n - m)^2 / 3$, gives $4m + 12$ at gap five and $4m + 14$ at gap six for all $m \ge 1$. For quadrilateral-book numbers $R(C_4, B_n)$, the prime-power formula of Li, Lin, and Peng \cite{LiLP} leaves a five-index gap $n \in \{29, 30, 31, 32, 33\}$ between $m = 6$ and $m = 7$, where published upper bounds come from Boza and Radziszowski \cite{BoRa} or iterated star-Ramsey numbers $S(S(n))$ \cite{DS1rev18}.
+Despite decades of progress on diagonal and small-gap book Ramsey numbers \cite{RoS1,NiRo3,LidMPV,We2,DaiLin2026,ChungWesley2026} and quadrilateral-book Ramsey numbers \cite{FRS7,LiLP,BoRa,Boza2026}, sharp gaps persist right at the transition between algebraic polarity or Paley constructions and irregular extremal colorings. In the off-diagonal book regime $R(B_m, B_{m+d})$ with $d \in \{5, 6\}$, the classical upper bound of Rousseau and Sheehan \cite{RoS1}, $R(B_m, B_n) \le 2(m + n + 1)$ whenever $2(m + n) + 1 > (n - m)^2 / 3$, gives $4m + 12$ at gap five and $4m + 14$ at gap six for all $m \ge 1$. For quadrilateral-book numbers $R(C_4, B_n)$, the prime-power formula of Li, Lin, and Peng \cite{LiLP} left a five-index gap $n \in \{29, 30, 31, 32, 33\}$ between $m = 6$ and $m = 7$. Prior to our release, Luis Boza \cite{Boza2026} (August~24, 2026) proved general star-transfer inequalities $g(n) \le f(f(n))$ (Corollary~3.2) and $g(2n - f(n) + 1) \ge f(n)$ (Proposition~3.4) and edge-extremal bounds (Proposition~5.1), closing $R(C_4, B_{21}) = 32$, $R(C_4, B_{29}) = 42$, and $R(C_4, B_{30}) = 43$ (Corollary~5.2) and narrowing $B_{31}, B_{32}, B_{33}$ to $[44, 45]$, $[45, 47]$, and $[46, 47]$ (Corollary~4.4, Table~2); moreover, unrefereed proofs of $R(C_4, K_{1,39}) = 46$ by \texttt{suitedaces} \cite{Suitedaces2026}, Waddle \cite{Waddle2026}, and Jain \cite{Jain2026} combined with Boza Corollary~3.2 implied $R(C_4, B_{32}) \le 46$ prior to our release.
 
-This paper unifies spectral moment obstructions on bordered sign matrices and shifted adjacency matrices with explicit orbit-structured and polarity-deletion constructions to establish nine new exact Ramsey numbers (plus two independent derivations of $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$, previously established by \texttt{latenights054} \cite{Latenights2026}), forty-five new unconditional strict upper-bound improvements ($35$ new gap-five book orders plus $2$ independent derivations at $m \in \{8, 10\}$, $7$ even gap-six book orders, and $3$ exact quadrilateral-book orders; $R(C_4, B_{32}) \le 46$ is counted separately among our three self-contained width-one windows because it matches the online star-transfer consequence $S(39) = 46$), and fifty machine-checked Lean~4.33.1 upper bounds across these three families. All fifty upper bounds and all three quadrilateral-book exact equalities (together with six kernel-verified polarity witnesses covering all three exact values and all three width-one windows) are proved directly in Lean~4.33.1 with zero axioms beyond \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; our six archived book exact-closure lower witnesses are dual-verified in Python, and two external lower bounds ($B(8,13) \ge 43$ and $B(10,15) \ge 51$) are credited to \texttt{laserbear}. Table~\ref{tab:exact-summary} summarizes all eleven exact values (marking the two prior values of \texttt{latenights054} explicitly), and Figure~\ref{fig:frontier} visualizes the improved frontier across all three families. Subsequent to v1.0.0, Adam Henriksson \cite{Henriksson2026a,Henriksson2026b} constructed seventeen new cyclic lower-bound witnesses combining with our v1.0.0 upper bounds to yield seventeen additional exact book Ramsey numbers ($15$ at gap five and $2$ at even gap six).
+This paper unifies spectral moment obstructions on bordered sign matrices and shifted adjacency matrices with explicit orbit-structured and polarity-deletion constructions to supply fifty machine-checked Lean~4.33.1 upper bounds across these three families. Accounting for all prior art surveyed through December~25, 2026, these fifty upper bounds decompose as:
+\begin{itemize}
+\item \textbf{43 new unconditional strict upper-bound improvements at release:} $35$ new gap-five book orders ($m \in \mathcal{M}_5 \setminus \{8, 10\}$), $7$ new even gap-six book orders ($m \in \{12, 14, 16, 18, 20, 22, 28\}$), and $1$ new quadrilateral-book upper bound ($R(C_4, B_{31}) \le 44$, closing Boza's $[44, 45]$ to exact $44$).
+\item \textbf{7 additional Lean upper proofs (confirmations or weaker windows):} $2$ independent gap-five upper bounds ($m \in \{8, 10\}$, priority \texttt{latenights054} \cite{Latenights2026}), $2$ independent $C_4$-book exact confirmations ($B_{29} = 42, B_{30} = 43$, priority Boza \cite{Boza2026}), $2$ tied $C_4$-book windows ($B_{32} \in \{45, 46\}$ matching the star-transfer implication of \cite{Suitedaces2026,Waddle2026,Jain2026,Boza2026}; $B_{33} \in \{46, 47\}$ matching Boza Table~2), and $1$ self-contained window strictly weaker than Boza's exact result ($B_{21} \in \{32, 33\}$ vs.\ Boza's $32$).
+\end{itemize}
+Across the seven new exact advances and four independent confirmations listed in Table~\ref{tab:exact-summary}, \textbf{seven advanced the surveyed bounds} (six solo off-diagonal book values plus the upper-bound closure $R(C_4, B_{31}) = 44$) and \textbf{four independently confirm prior exact determinations} ($B_8, B_{13}$ and $B_{10}, B_{15}$ by \texttt{latenights054}; $C_4, B_{29}$ and $C_4, B_{30}$ by Boza). All fifty upper bounds and all three quadrilateral-book exact equalities (together with six kernel-verified polarity witnesses confirming Boza's lower bounds for $B_{21}, B_{29..33}$) are proved directly in Lean~4.33.1 with zero axioms beyond \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; our six archived book exact-closure lower witnesses are dual-verified in Python, and two external lower bounds ($B(8,13) \ge 43$ and $B(10,15) \ge 51$) are credited to \texttt{laserbear}. Subsequent to v1.0.0, Adam Henriksson \cite{Henriksson2026a,Henriksson2026b} constructed seventeen new cyclic lower-bound witnesses pairing with our v1.0.0 upper bounds to yield seventeen additional exact book Ramsey numbers ($15$ at gap five and $2$ at even gap six), leaving $19$ upper-only bounds ($17$ gap-five, $2$ even gap-six) and $24$ priority-bearing exact contributions ($6$ solo book, $17$ paired with Henriksson, plus $R(C_4, B_{31}) = 44$ upper-bound closure) among our $43$ priority-qualified advances. Figure~\ref{fig:frontier} visualizes the improved frontier.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{llcccc}
 \toprule
-Family & Ramsey number & Prior bound & Value & Upper proof (Lean) & Lower witness \\
+Family & Ramsey number & Prior status (pre-Dec~22) & Value & Upper proof (Lean) & Lower witness / status \\
 \midrule
-Gap-5 book & $R(B_8, B_{13})^\dagger$ & $43$ (\cite{Latenights2026}) & $43$ & \texttt{Gap5ClosureEven} & \texttt{laserbear} ($42$v, ext.) \\
-Gap-5 book & $R(B_{10}, B_{15})^\dagger$ & $51$ (\cite{Latenights2026}) & $51$ & \texttt{Gap5ClosureEven} & \texttt{laserbear} ($50$v, ext.) \\
-Gap-5 book & $R(B_{13}, B_{18})$ & $\le 64$ & $63$ & \texttt{Gap5ClosureOdd} & \texttt{cyc\_31\_31} ($62$v, Py.) \\
-Gap-5 book & $R(B_{15}, B_{20})$ & $\le 72$ & $71$ & \texttt{Gap5ClosureOdd} & \texttt{cyc\_35\_35} ($70$v, Py.) \\
-Gap-5 book & $R(B_{18}, B_{23})$ & $\le 84$ & $83$ & \texttt{Gap5ClosureOddExt} & \texttt{cyc\_41\_41} ($82$v, Py.) \\
-Even gap-6 & $R(B_{14}, B_{20})$ & $\le 70$ & $69$ & \texttt{Gap6ClosureEven} & \texttt{PairSwap4\_Z17} ($68$v, Py.) \\
-Even gap-6 & $R(B_{16}, B_{22})$ & $\le 78$ & $77$ & \texttt{Gap6ClosureEven} & \texttt{cyc\_38\_38} ($76$v, Py.) \\
-Even gap-6 & $R(B_{18}, B_{24})$ & $\le 86$ & $85$ & \texttt{Gap6ClosureEvenExt} & \texttt{PairSwap4\_Z21} ($84$v, Py.) \\
-$C_4$-book & $R(C_4, B_{29})$ & $\le 43$ & $42$ & \texttt{C4Book29\_30} & $\mathrm{PG}(2,7)$ ($41$v, Lean+Py.) \\
-$C_4$-book & $R(C_4, B_{30})$ & $\le 44$ & $43$ & \texttt{C4Book29\_30} & $\mathrm{PG}(2,7)$ ($42$v, Lean+Py.) \\
-$C_4$-book & $R(C_4, B_{31})$ & $\le 45$ & $44$ & \texttt{C4Book31\_32} & $\mathrm{PG}(2,7)$ ($43$v, Lean+Py.) \\
+Gap-5 book & $R(B_8, B_{13})^\dagger$ & $= 43$ (\cite{Latenights2026}) & $43$ & \texttt{Gap5ClosureEven} & \texttt{laserbear} ($42$v); conf. \\
+Gap-5 book & $R(B_{10}, B_{15})^\dagger$ & $= 51$ (\cite{Latenights2026}) & $51$ & \texttt{Gap5ClosureEven} & \texttt{laserbear} ($50$v); conf. \\
+Gap-5 book & $R(B_{13}, B_{18})$ & $\le 64$ (\cite{RoS1}) & $63$ & \texttt{Gap5ClosureOdd} & \texttt{cyc\_31\_31} ($62$v, Py.); new \\
+Gap-5 book & $R(B_{15}, B_{20})$ & $\le 72$ (\cite{RoS1}) & $71$ & \texttt{Gap5ClosureOdd} & \texttt{cyc\_35\_35} ($70$v, Py.); new \\
+Gap-5 book & $R(B_{18}, B_{23})$ & $\le 84$ (\cite{RoS1}) & $83$ & \texttt{Gap5ClosureOddExt} & \texttt{cyc\_41\_41} ($82$v, Py.); new \\
+Even gap-6 & $R(B_{14}, B_{20})$ & $\le 70$ (\cite{RoS1}) & $69$ & \texttt{Gap6ClosureEven} & \texttt{PairSwap4\_Z17} ($68$v, Py.); new \\
+Even gap-6 & $R(B_{16}, B_{22})$ & $\le 78$ (\cite{RoS1}) & $77$ & \texttt{Gap6ClosureEven} & \texttt{cyc\_38\_38} ($76$v, Py.); new \\
+Even gap-6 & $R(B_{18}, B_{24})$ & $\le 86$ (\cite{RoS1}) & $85$ & \texttt{Gap6ClosureEvenExt} & \texttt{PairSwap4\_Z21} ($84$v, Py.); new \\
+$C_4$-book & $R(C_4, B_{29})^\ddagger$ & $= 42$ (\cite{Boza2026}, Cor.~5.2) & $42$ & \texttt{C4Book29\_30} & $\mathrm{PG}(2,7)$ ($41$v, Lean+Py.); conf. \\
+$C_4$-book & $R(C_4, B_{30})^\ddagger$ & $= 43$ (\cite{Boza2026}, Cor.~5.2) & $43$ & \texttt{C4Book29\_30} & $\mathrm{PG}(2,7)$ ($42$v, Lean+Py.); conf. \\
+$C_4$-book & $R(C_4, B_{31})$ & $[44, 45]$ (\cite{Boza2026}, Cor.~4.4) & $44$ & \texttt{C4Book31\_32} & $\mathrm{PG}(2,7)$ ($43$v, conf.~\cite{Boza2026}); new UB \\
 \bottomrule
 \end{tabular}
-\caption{Eleven exact Ramsey numbers verified in this work: nine new exact values plus two independent derivations ($^\dagger$) of $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$, previously established by \texttt{latenights054} \cite{Latenights2026} (December~22, 2026, 02:08:10~UTC, fifteen hours before our v1.0.0 release) using \texttt{laserbear}'s lower witnesses; both are excluded from our numerical novelty claims. Prior upper bounds for the nine new exact values are Rousseau--Sheehan \cite{RoS1} for all book cases and the sharper of Boza--Radziszowski \cite{BoRa} and iterated star transfer $S(S(n))$ \cite{DS1rev18,Boza8} for $C_4$-book cases.}
+\caption{Exact Ramsey numbers verified in our archive: seven new advances (six solo off-diagonal book exact values plus $R(C_4, B_{31}) = 44$, where our Lean upper bound $\le 44$ closed Boza's $[44, 45]$ and our $43$-vertex witness confirmed Boza's lower bound; Chen and Zhong \cite{ChenZhong2026} later claimed $R(C_4, B_{31}) = 44$ independently, unrefereed) together with four independent confirmations excluded from novelty claims: ($^\dagger$) $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ (previously established by \texttt{latenights054} \cite{Latenights2026} with \texttt{laserbear}'s witnesses) and ($^\ddagger$) $R(C_4, B_{29}) = 42$ and $R(C_4, B_{30}) = 43$ (previously proved by Boza \cite{Boza2026}, Corollary~5.2).}
 \label{tab:exact-summary}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_unified_ramsey_frontier.pdf}
-\caption{Unified Ramsey frontier established by our fifty Lean~4.33.1 upper bounds, twelve archived witnesses, and two externally credited lower bounds (\texttt{laserbear}). (a)~Off-diagonal book Ramsey offsets $R(B_m, B_{m+d}) - 4m$ for gap five ($37$ orders, improving Rousseau--Sheehan $4m + 12$ to $4m + 11$) and even gap six ($7$ orders, improving $4m + 14$ to $4m + 13$). Filled markers denote exact values; vertical dotted lines mark the four perfect-square regular barriers $S = 4m + 20 \in \{64, 100, 144, 196\}$. (b)~Quadrilateral-book excess $R(C_4, B_n) - n$ for $n \in \{21, 29, 30, 31, 32, 33\}$ compared against Boza--Radziszowski \cite{BoRa} and iterated star transfer $S(S(n))$ from \cite{DS1rev18}.}
+\caption{Unified Ramsey frontier across our fifty Lean~4.33.1 upper bounds, twelve archived witnesses, and externally credited lower bounds. (a)~Off-diagonal book Ramsey offsets $R(B_m, B_{m+d}) - 4m$ for gap five ($37$ Lean upper bounds: $2$ prior exact at $m \in \{8, 10\}$ \cite{Latenights2026}, $3$ solo exact, $15$ paired by Henriksson \cite{Henriksson2026a,Henriksson2026b}, and $17$ upper-only) and even gap six ($7$ Lean upper bounds: $3$ solo exact, $2$ paired by Henriksson \cite{Henriksson2026b}, and $2$ upper-only); vertical dotted lines mark the four perfect-square regular barriers $S = 4m + 20 \in \{64, 100, 144, 196\}$. (b)~Quadrilateral-book excess $R(C_4, B_n) - n$ for $n \in \{21, 29, 30, 31, 32, 33\}$ compared against Boza--Radziszowski \cite{BoRa}, DS1 Rev.~18 iterated star transfer $S(S(n))$ \cite{DS1rev18}, and Boza (August~2026) \cite{Boza2026}: our Lean upper bound closes $B_{31}$ from $[44, 45]$ to $44$, confirms Boza's $B_{29}=42$, $B_{30}=43$, and $B_{33} \in \{46,47\}$, confirms $B_{32} \in \{45,46\}$ (implied by \cite{Suitedaces2026,Waddle2026,Jain2026,Boza2026}), and gives the weaker self-contained bracket $B_{21} \in \{32,33\}$.}
 \label{fig:frontier}
 \end{figure}
 
@@ -89,15 +94,15 @@ For every integer $m$ in the thirty-seven-element set
 \[
 \mathcal{M}_5 = \{7, 8, 9, 10, 13, 15\} \cup \bigl(\{17, 18, \dots, 50\} \setminus \{20, 31, 44\}\bigr),
 \]
-the book Ramsey number satisfies $R(B_m, B_{m+5}) \le 4m + 11$, strictly improving the Rousseau--Sheehan upper bound $4m + 12$ \cite{RoS1}. In particular:
+the book Ramsey number satisfies $R(B_m, B_{m+5}) \le 4m + 11$, strictly improving the Rousseau--Sheehan upper bound $4m + 12$ \cite{RoS1} ($35$ new strict upper bounds plus $2$ independent derivations at $m \in \{8, 10\}$ credited to \texttt{latenights054} \cite{Latenights2026}). In particular:
 \begin{enumerate}
-\item Combining our Lean upper bounds with the published $42$-vertex and $50$-vertex witnesses of \texttt{laserbear} establishes $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$, narrows $R(B_9, B_{14})$ to $\{46, 47\}$ (via the $45$-vertex graph of Royle and Holt \cite{RoyleHolt2020}, submitted by \texttt{laserbear}), and gives $R(B_7, B_{12}) \le 39$ (narrowing $[37, 40]$ to $[37, 39]$ on \texttt{leaps-in-bounds} \texttt{main}, and to $[38, 39]$ with the pending lower bound of \texttt{akfldk1028}).
-\item Combining our Lean upper bounds with three archived two-block cyclic witnesses on $62$, $70$, and $82$ vertices yields the exact values $R(B_{13}, B_{18}) = 63$, $R(B_{15}, B_{20}) = 71$, and $R(B_{18}, B_{23}) = 83$.
+\item Combining our Lean upper bounds with the published $42$-vertex and $50$-vertex witnesses of \texttt{laserbear} independently derives $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ (priority \texttt{latenights054} \cite{Latenights2026}), narrows $R(B_9, B_{14})$ to $\{46, 47\}$ (via the $45$-vertex graph of Royle and Holt \cite{RoyleHolt2020}, submitted by \texttt{laserbear}), and gives $R(B_7, B_{12}) \le 39$ (narrowing $[38, 40]$ to $[38, 39]$ with \texttt{akfldk1028}'s lower bound).
+\item Combining our Lean upper bounds with three archived two-block cyclic witnesses on $62$, $70$, and $82$ vertices yields the three new exact values $R(B_{13}, B_{18}) = 63$, $R(B_{15}, B_{20}) = 71$, and $R(B_{18}, B_{23}) = 83$.
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[Even Gap-Six Book Ramsey Bounds]\label{thm:gap6}
-For every $m \in \{12, 14, 16, 18, 20, 22, 28\}$, the book Ramsey number satisfies $R(B_m, B_{m+6}) \le 4m + 13$, strictly improving $4m + 14$ \cite{RoS1} and extending our earlier closures $R(B_8, B_{14}) \le 45$ and $R(B_{10}, B_{16}) = 53$ \cite{HamiltonPaper2}. Combining these Lean upper bounds with archived orbit-structured witnesses on $68$, $76$, and $84$ vertices yields the exact values
+For every $m \in \{12, 14, 16, 18, 20, 22, 28\}$, the book Ramsey number satisfies $R(B_m, B_{m+6}) \le 4m + 13$, strictly improving $4m + 14$ \cite{RoS1} in seven new cases and extending our earlier closures $R(B_8, B_{14}) \le 45$ and $R(B_{10}, B_{16}) = 53$ \cite{HamiltonPaper2}. Combining these Lean upper bounds with archived orbit-structured witnesses on $68$, $76$, and $84$ vertices yields the three new exact values
 \[
 R(B_{14}, B_{20}) = 69, \qquad R(B_{16}, B_{22}) = 77, \qquad R(B_{18}, B_{24}) = 85.
 \]
@@ -107,11 +112,16 @@ Moreover, for every even $m$ with $18 \le m \le 30$, any $(B_m, B_{m+6})$-free g
 \begin{theorem}[Quadrilateral-Book Ramsey Bounds]\label{thm:c4}
 Without invoking external star-Ramsey tables or Tur\'an numbers as axioms, our Mathlib-only Lean modules prove the following bounds directly from graph counting, parity, shifted-matrix fifth-moment spectral polynomials, and kernel-verified Erd\H{o}s--R\'enyi polarity subgraphs:
 \begin{enumerate}
-\item Three unconditional exact values strictly beating both Boza--Radziszowski \cite{BoRa} and iterated star transfer $S(S(n))$:
+\item One new strict upper-bound closure strictly improving Boza's $[44, 45]$ \cite{Boza2026}, Boza--Radziszowski \cite{BoRa}, and DS1 iterated star transfer:
 \[
-R(C_4, B_{29}) = 42, \qquad R(C_4, B_{30}) = 43, \qquad R(C_4, B_{31}) = 44.
+R(C_4, B_{31}) = 44
 \]
-\item Three self-contained width-one windows paired with explicit kernel-verified polarity witnesses and exact degree-defect obstructions: $R(C_4, B_{32}) \in \{45, 46\}$ ($44$-vertex $\mathrm{PG}(2,7)$ witness; strictly improving the published Boza--Radziszowski and DS1 Rev.~18 iterated-star upper bound $47$, and matching the $S(S(32)) = S(39) = 46$ implication of the online preprint proof of $R(C_4, K_{1,39}) = 46$ in \texttt{zach7036/c4-star-ramsey}), $R(C_4, B_{33}) \in \{46, 47\}$ ($45$-vertex $\mathrm{PG}(2,7)$ witness), and $R(C_4, B_{21}) \in \{32, 33\}$ ($31$-vertex $\mathrm{ER}(5)$ witness).
+(lower bound $R(C_4, B_{31}) \ge 44$ first proved by Boza \cite{Boza2026}, Corollary~4.4, and independently confirmed here by our $43$-vertex $\mathrm{PG}(2,7)$ witness; Chen and Zhong \cite{ChenZhong2026} later independently claimed $R(C_4, B_{31}) = 44$, unrefereed, $24$ hours after our v1.0.0 release).
+\item Two independent pure-kernel Lean~4 confirmations of exact values first proved by Boza \cite{Boza2026} (Corollary~5.2):
+\[
+R(C_4, B_{29}) = 42, \qquad R(C_4, B_{30}) = 43.
+\]
+\item Three self-contained width-one windows paired with explicit kernel-verified polarity witnesses confirming Boza's Corollary~4.4 lower bounds and proving exact degree-defect obstructions: $R(C_4, B_{32}) \in \{45, 46\}$ ($44$-vertex $\mathrm{PG}(2,7)$ witness; independent direct Lean confirmation of the upper bound $46$ already implied by Boza Corollary~3.2 \cite{Boza2026} together with unrefereed proofs of $R(C_4, K_{1,39}) = 46$ by \texttt{suitedaces} \cite{Suitedaces2026}, Waddle \cite{Waddle2026}, and Jain \cite{Jain2026}), $R(C_4, B_{33}) \in \{46, 47\}$ ($45$-vertex $\mathrm{PG}(2,7)$ witness; confirming Boza \cite{Boza2026}, Table~2), and $R(C_4, B_{21}) \in \{32, 33\}$ ($31$-vertex $\mathrm{ER}(5)$ witness; strictly weaker than Boza's exact $R(C_4, B_{21}) = 32$ \cite{Boza2026}, Corollary~5.2).
 \end{enumerate}
 \end{theorem}
 
@@ -153,23 +163,23 @@ Table~\ref{tab:gap5-gap6-all} catalogs all forty-four book Ramsey upper bounds v
 \toprule
 Module & Proved orders $m$ & Bound proved & Count \\
 \midrule
-\texttt{Gap5ClosureEven} & $8^*, 10^*$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $2$ \\
+\texttt{Gap5ClosureEven} & $8^\dagger, 10^\dagger$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $2$ \\
 \texttt{Gap5ClosureOdd} & $7, 9, 13^*, 15^*$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $4$ \\
-\texttt{Gap5ClosureOddExt} & $17, 18^*, 19, 21, 23, 25$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $6$ \\
-\texttt{Gap5ClosureExt2} & $22, 24, 26, 27, 28, 29, 30, 32, 33, 35, 36$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $11$ \\
-\texttt{Gap5ClosureExt3} & $34, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $14$ \\
+\texttt{Gap5ClosureOddExt} & $17^\circ, 18^*, 19^\circ, 21^\circ, 23^\circ, 25^\circ$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $6$ \\
+\texttt{Gap5ClosureExt2} & $22^\circ, 24^\circ, 26^\circ, 27^\circ, 28^\circ, 29^\circ, 30^\circ, 32^\circ, 33^\circ, 35, 36$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $11$ \\
+\texttt{Gap5ClosureExt3} & $34^\circ, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50$ & $R(B_m, B_{m+5}) \le 4m + 11$ & $14$ \\
 \midrule
 \texttt{Gap6ClosureEven} & $12, 14^*, 16^*$ & $R(B_m, B_{m+6}) \le 4m + 13$ & $3$ \\
-\texttt{Gap6ClosureEvenExt} & $18^*, 20, 22, 28$ (plus $18 \le m \le 30$ reduction) & $R(B_m, B_{m+6}) \le 4m + 13$ & $4$ \\
+\texttt{Gap6ClosureEvenExt} & $18^*, 20^\circ, 22^\circ, 28$ (plus $18 \le m \le 30$ reduction) & $R(B_m, B_{m+6}) \le 4m + 13$ & $4$ \\
 \bottomrule
 \end{tabular}
-\caption{Complete catalog of forty-four book Ramsey upper bounds verified in Lean~4.33.1 across gap five ($37$ orders, covering every non-square $S = 4m + 20$ in $17 \le m \le 50$) and even gap six ($7$ orders). Asterisks ($^*$) indicate the eight orders where a matching lower bound yields an exact value in Table~\ref{tab:exact-summary}.}
+\caption{Complete catalog of forty-four book Ramsey upper bounds verified in Lean~4.33.1 across gap five ($37$ orders, covering every non-square $S = 4m + 20$ in $17 \le m \le 50$) and even gap six ($7$ orders). Markers: $^\dagger$ prior exact values by \texttt{latenights054} \cite{Latenights2026}; $^*$ six solo exact values closed in Table~\ref{tab:exact-summary}; $^\circ$ seventeen additional exact values paired downstream by Henriksson \cite{Henriksson2026a,Henriksson2026b}. Nineteen orders ($17$ gap-five, $2$ even gap-six) remain upper-only.}
 \label{tab:gap5-gap6-all}
 \end{table}
 
 \section{Quadrilateral-Book Proofs}
 
-Prior proofs of $C_4$-book upper bounds typically import tabulated values of the star-Ramsey number $S(k) = R(C_4, K_{1,k})$ \cite{BoRa,WuSR}. In contrast, our three Lean modules \texttt{C4Book29\_30}, \texttt{C4Book31\_32}, and \texttt{C4Book32\_33\_21} depend solely on Mathlib and require zero external $S(k)$ or Tur\'an-number axioms.
+Prior proofs of $C_4$-book upper bounds typically import tabulated values of the star-Ramsey number $S(k) = R(C_4, K_{1,k})$ \cite{BoRa,Boza2026,WuSR}. In contrast, our three Lean modules \texttt{C4Book29\_30}, \texttt{C4Book31\_32}, and \texttt{C4Book32\_33\_21} depend solely on Mathlib and require zero external $S(k)$ or Tur\'an-number axioms.
 
 \subsection{Degree Floors and Transport}
 
@@ -181,37 +191,37 @@ For $(N, n) = (42, 29)$, $(43, 30)$, and $(44, 31)$, this floor gives $d(x) \ge 
 
 For $(N, n) = (47, 33)$, the degree bound forces every vertex to have red degree $7$ (\texttt{regular47}), refuting order $47$ immediately via the handshaking parity contradiction $47 \cdot 7 = 329$ (\texttt{r\_c4\_b33\_le\_47} in \texttt{C4Book32\_33\_21}).
 
-For $(N, n) = (46, 32)$, \texttt{regular46} forces $7$-regularity, yielding an exact equivalence \texttt{equivalent46} with $7$-regular $C_4$-free graphs on $46$ vertices, where every vertex satisfies $|M(x)| = 1$ and $|Q(x)| = 2$ (\texttt{matching46}). Inspired by the shifted fifth-moment method in \texttt{zach7036/c4-star-ramsey}, we form the shifted matrix $B = A - \frac{7 - \sqrt{3}}{46} J$ and defect adjacency matrix $E$ (supported on $D$), which satisfy $B^2 = 6I - E$ so every $E$-eigenvalue is $d = 6 - x^2 \in [-3, 3]$. The odd degree-five polynomial
+For $(N, n) = (46, 32)$, \texttt{regular46} forces $7$-regularity, yielding an exact equivalence \texttt{equivalent46} with $7$-regular $C_4$-free graphs on $46$ vertices, where every vertex satisfies $|M(x)| = 1$ and $|Q(x)| = 2$ (\texttt{matching46}). Drawing methodological inspiration from the shifted fifth-moment polynomial analysis in \texttt{zach7036/c4-star-ramsey} \cite{Waddle2026}, we form the shifted matrix $B = A - \frac{7 - \sqrt{3}}{46} J$ and defect adjacency matrix $E$ (supported on $D$), which satisfy $B^2 = 6I - E$ so every $E$-eigenvalue is $d = 6 - x^2 \in [-3, 3]$. The odd degree-five polynomial
 \[
 p(x) = 339x + 32x(6 - x^2) + 4x(6 - x^2)^2 = x(339 + 32d + 4d^2)
 \]
 has nearly constant magnitude $815^2 \le p(x)^2 \le 841^2$ on $d \in [-3, 3]$ (\texttt{p\_square}). Bounding the mixed trace $339\operatorname{tr}(B) + 32\operatorname{tr}(BE) + 4\operatorname{tr}(BE^2) = \sum_i p(\lambda_i)$ inside $(-1058, -598)$ (\texttt{moment\_bounds}) forces the count of nonnegative eigenvalues of $B$ strictly between $22$ and $23$ (\texttt{sign\_count}), proving \texttt{r\_c4\_b32\_le\_46}.
 
-For $(N, n) = (33, 21)$, \texttt{regular33} forces $6$-regularity and an analogous shifted matrix with $B^2 = 5I - E$ and odd polynomial $p(x) = 415x + 45x(5 - x^2) + 7x(5 - x^2)^2$ ($923^2 \le p(x)^2 \le 935^2$ for $d = 5 - x^2 \in [-2, 2]$) traps the mixed trace in $(-2589, -1127)$, forcing the nonnegative eigenvalue count strictly between $15$ and $16$ (\texttt{r\_c4\_b21\_le\_33}). Table~\ref{tab:c4-summary} summarizes all six $C_4$-book results and residual degree-defect profiles.
+For $(N, n) = (33, 21)$, \texttt{regular33} forces $6$-regularity and an analogous shifted matrix with $B^2 = 5I - E$ and odd polynomial $p(x) = 415x + 45x(5 - x^2) + 7x(5 - x^2)^2$ ($923^2 \le p(x)^2 \le 935^2$ for $d = 5 - x^2 \in [-2, 2]$) traps the mixed trace in $(-2589, -1127)$, forcing the nonnegative eigenvalue count strictly between $15$ and $16$ (\texttt{r\_c4\_b21\_le\_33}). Table~\ref{tab:c4-summary} summarizes all six $C_4$-book results, Boza's August~2026 baselines, and residual degree-defect profiles.
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{cccccc}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{ccccccc}
 \toprule
-$n$ & Prior $[\text{BoRa} / \text{DS1 } S(S(n))]$ & New bracket & Status & Witness ($V / E$) & Residual profile at $N = \text{lo}$ \\
+$n$ & Boza (Aug~2026) \cite{Boza2026} & Prior [\cite{BoRa} / DS1] & Lean result & Status & Witness ($V / E$) & Residual profile at $N = \text{lo}$ \\
 \midrule
-$21$ & $[32, 34]$ / $\le 33$ & $\{32, 33\}$ & Self-contained & $\mathrm{ER}(5)$ ($31$v / $90$e) & $4$ or $6$ deg-$5$ ($93$--$94$e) \\
-$29$ & $\le 43$ / $\le 43$ & $42$ & Exact record & $\mathrm{PG}(2,7)$ ($41$v / $129$e) & Refuted (\texttt{C4Book29\_30}) \\
-$30$ & $\le 45$ / $\le 44$ & $43$ & Exact record & $\mathrm{PG}(2,7)$ ($42$v / $132$e) & Refuted (\texttt{C4Book29\_30}) \\
-$31$ & $\le 46$ / $\le 45$ & $44$ & Exact record & $\mathrm{PG}(2,7)$ ($43$v / $138$e) & Refuted (\texttt{C4Book31\_32}) \\
-$32$ & $\le 47$ / $\le 47^*$ & $\{45, 46\}$ & Window ($< 47^*$) & $\mathrm{PG}(2,7)$ ($44$v / $142$e) & $3, 5, 7, 9$ deg-$6$ (\texttt{fewer45}) \\
-$33$ & $\le 48$ / $\le 47$ & $\{46, 47\}$ & Self-contained & $\mathrm{PG}(2,7)$ ($45$v / $149$e) & $2, 4, 6, 8$ deg-$6$ (\texttt{profile46}) \\
+$21$ & $= 32$ (Cor.~5.2) & $[32, 34]$ / $\le 33$ & $\{32, 33\}$ & Weaker than \cite{Boza2026} & $\mathrm{ER}(5)$ ($31$v / $90$e) & $4$ or $6$ deg-$5$ ($93$--$94$e) \\
+$29$ & $= 42$ (Cor.~5.2) & $\le 43$ / $\le 43$ & $42$ & Confirmation & $\mathrm{PG}(2,7)$ ($41$v / $129$e) & Refuted (\texttt{C4Book29\_30}) \\
+$30$ & $= 43$ (Cor.~5.2) & $\le 45$ / $\le 44$ & $43$ & Confirmation & $\mathrm{PG}(2,7)$ ($42$v / $132$e) & Refuted (\texttt{C4Book29\_30}) \\
+$31$ & $[44, 45]$ (Cor.~4.4) & $\le 46$ / $\le 45$ & $44$ & New exact UB & $\mathrm{PG}(2,7)$ ($43$v / $138$e) & Refuted (\texttt{C4Book31\_32}) \\
+$32$ & $[45, 47]$ ($46^*$ impl.) & $\le 47$ / $\le 47$ & $\{45, 46\}$ & Confirmation$^*$ & $\mathrm{PG}(2,7)$ ($44$v / $142$e) & $3, 5, 7, 9$ deg-$6$ (\texttt{fewer45}) \\
+$33$ & $[46, 47]$ (Table~2) & $\le 48$ / $\le 47$ & $\{46, 47\}$ & Confirmation & $\mathrm{PG}(2,7)$ ($45$v / $149$e) & $2, 4, 6, 8$ deg-$6$ (\texttt{profile46}) \\
 \bottomrule
 \end{tabular}
-\caption{Quadrilateral-book Ramsey bounds $R(C_4, B_n)$ proved in our Mathlib-only Lean modules. All six explicit lower-bound witnesses are verified both inside the Lean kernel and independently from standalone \texttt{graph6} files. $^*$In DS1 Rev.~18 \cite{DS1rev18}, $S(39) \in \{46, 47\}$ is listed as open (so DS1 iterated star transfer gives $\le 47$); the online preprint proof of $R(C_4, K_{1,39}) = 46$ in \texttt{zach7036/c4-star-ramsey} implies $S(S(32)) = 46$, which our direct proof matches without external star axioms.}
+\caption{Quadrilateral-book Ramsey bounds $R(C_4, B_n)$ proved in our Mathlib-only Lean modules compared against Luis Boza (August~24, 2026) \cite{Boza2026} and earlier survey baselines. All six explicit lower-bound witnesses independently confirm Boza's lower bounds (Corollary~4.4 and $\mathrm{ER}(5)$) and are verified both inside the Lean kernel and from standalone \texttt{graph6} files. $^*$The upper bound $R(C_4, B_{32}) \le 46$ was already implied via Boza Corollary~3.2 \cite{Boza2026} by unrefereed proofs of $R(C_4, K_{1,39}) = 46$ from \texttt{suitedaces} (July~24, 2026) \cite{Suitedaces2026}, Waddle (August~1, 2026) \cite{Waddle2026}, and Jain (December~3, 2026) \cite{Jain2026}; our Lean proof derives $\le 46$ directly without star-Ramsey premises.}
 \label{tab:c4-summary}
 \end{table}
 
 \section{Explicit Witness Constructions}
 
-To match our formal upper bounds with exact lower bounds, we construct twelve explicit witness graphs archived in \texttt{graph6} format across two algebraic families: induced subgraphs of finite projective-plane polarity graphs for $C_4$-books, and edge-orbit tabu search under cyclic and paired-swap group actions for off-diagonal books.
+To pair our formal upper bounds with explicit lower bounds, we archive twelve explicit witness graphs in \texttt{graph6} format across two algebraic families: induced subgraphs of finite projective-plane polarity graphs for $C_4$-books (independently confirming Boza's Corollary~4.4 lower bounds for $B_{29..33}$ and $\mathrm{ER}(5)$ for $B_{21}$), and edge-orbit tabu search under cyclic and paired-swap group actions for off-diagonal books.
 
 For $C_4$-books, deleting carefully selected orbit subsets from the $57$-vertex Erd\H{o}s--R\'enyi polarity graph $\mathrm{ER}(7)$ of $\mathrm{PG}(2, 7)$ produces five $C_4$-free graphs on $41, 42, 43, 44,$ and $45$ vertices with minimum degree $6$ and maximum blue non-edge codegree $28, 29, 30, 31,$ and $32$, respectively, while $\mathrm{ER}(5)$ directly supplies the $31$-vertex, $90$-edge witness for $R(C_4, B_{21}) \ge 32$. Every adjacency row and degree sum of all six graphs is verified inside the Lean kernel in \texttt{C4Book29\_30} and \texttt{C4Book32\_33\_21}.
 
@@ -223,17 +233,18 @@ via compiled 128-bit incremental orbit tabu search reaches $E = 0$ on six exact-
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{llcccccl}
 \toprule
-Bound established & Construction & $V$ & $E$ & $\max c_R$ & $\max c_B$ & Degree range & File SHA-256 (prefix) \\
+Bound verified & Construction & $V$ & $E$ & $\max c_R$ & $\max c_B$ & Degree range & File SHA-256 (prefix) \\
 \midrule
 $R(C_4, B_{21}) \ge 32$ & $\mathrm{ER}(5)$ & $31$ & $90$ & $1$ & $20$ & $[5, 6]$ & \texttt{60f27a91f5e7} \\
-$R(C_4, B_{29}) \ge 42$ & $\mathrm{PG}(2,7)$ del. & $41$ & $129$ & $1$ & $28$ & $[6, 8]$ & \texttt{70ee924f4b1c} \\
-$R(C_4, B_{30}) \ge 43$ & $\mathrm{PG}(2,7)$ del. & $42$ & $132$ & $1$ & $29$ & $[6, 7]$ & \texttt{4d84579b5e44} \\
-$R(C_4, B_{31}) \ge 44$ & $\mathrm{PG}(2,7)$ del. & $43$ & $138$ & $1$ & $30$ & $[6, 8]$ & \texttt{a96e2402b29c} \\
-$R(C_4, B_{32}) \ge 45$ & $\mathrm{PG}(2,7)$ del. & $44$ & $142$ & $1$ & $31$ & $[6, 8]$ & \texttt{14de548c53cf} \\
-$R(C_4, B_{33}) \ge 46$ & $\mathrm{PG}(2,7)$ del. & $45$ & $149$ & $1$ & $32$ & $[6, 8]$ & \texttt{9df304a3b557} \\
+$R(C_4, B_{29}) \ge 42$ & $\mathrm{PG}(2,7)$ del.\ (conf.~\cite{Boza2026}) & $41$ & $129$ & $1$ & $28$ & $[6, 8]$ & \texttt{70ee924f4b1c} \\
+$R(C_4, B_{30}) \ge 43$ & $\mathrm{PG}(2,7)$ del.\ (conf.~\cite{Boza2026}) & $42$ & $132$ & $1$ & $29$ & $[6, 7]$ & \texttt{4d84579b5e44} \\
+$R(C_4, B_{31}) \ge 44$ & $\mathrm{PG}(2,7)$ del.\ (conf.~\cite{Boza2026}) & $43$ & $138$ & $1$ & $30$ & $[6, 8]$ & \texttt{a96e2402b29c} \\
+$R(C_4, B_{32}) \ge 45$ & $\mathrm{PG}(2,7)$ del.\ (conf.~\cite{Boza2026}) & $44$ & $142$ & $1$ & $31$ & $[6, 8]$ & \texttt{14de548c53cf} \\
+$R(C_4, B_{33}) \ge 46$ & $\mathrm{PG}(2,7)$ del.\ (conf.~\cite{Boza2026}) & $45$ & $149$ & $1$ & $32$ & $[6, 8]$ & \texttt{9df304a3b557} \\
 \midrule
 $R(B_{13}, B_{18}) \ge 63$ & $\mathrm{cyc}_{31,31}$ & $62$ & $868$ & $12$ & $17$ & $[27, 29]$ & \texttt{3bf9c995858d} \\
 $R(B_{14}, B_{20}) \ge 69$ & $\mathrm{PairSwap4}_{\mathbb{Z}_{17}}$ & $68$ & $1037$ & $13$ & $19$ & $[30, 31]$ & \texttt{c394b0ecc5a8} \\
@@ -256,7 +267,7 @@ $R(B_{18}, B_{24}) \ge 85$ & $\mathrm{PairSwap4}_{\mathbb{Z}_{21}}$ & $84$ & $16
 
 \section{Formal Verification}\label{sec:verification}
 
-Every new theorem and witness claimed in this paper passes a multi-layer verification pipeline separating formal kernel proofs from standalone witness replay:
+Every theorem and witness in this paper passes a multi-layer verification pipeline separating formal kernel proofs from standalone witness replay:
 
 \begin{enumerate}
 \item \textbf{Pure-kernel Lean~4.33.1 compilation:} All ten theorem modules plus three shared base modules (\texttt{UniversalRamsey}, \texttt{BurndownWeapons}, and \texttt{Gap5RegularScout}) are listed as explicit roots in \texttt{lakefile.lean} and compile cleanly under Lean~4.33.1 (\texttt{leanprover/lean4:v4.33.1}) with \texttt{-DwarningAsError=true} and zero warnings.
@@ -265,32 +276,33 @@ Every new theorem and witness claimed in this paper passes a multi-layer verific
 \item \textbf{Dual witness and negative-control replay:} The standalone verifier \texttt{verify\_all.py} (under \texttt{scripts/}) runs inside a scrubbed environment (\texttt{env -i}), decoding all twelve \texttt{.g6} files, verifying canonical \texttt{graph6} round-trip encoding and SHA-256 digests, recounting all common neighbors and non-neighbors by two independent implementations (bitwise mask intersection and explicit triple loops), verifying that stronger blue one-page negative controls ($B_{n-1}$) fail on all twelve witnesses and stronger red one-page negative controls ($B_{m-1}$) fail on all six book witnesses, and confirming that at least one targeted single-edge mutation triggers verifier rejection on every witness.
 \end{enumerate}
 
-\section{Obstructions and Limits}
+\section{Obstructions, Limits, and Revision History}
 
-Transparent documentation of residual boundaries clarifies where each method stops:
+Transparent documentation of residual boundaries and priority history clarifies where each method stops:
 
 \begin{enumerate}
 \item \textbf{Gap-five perfect-square barriers and unclosed intermediate orders:} The Galois pairing of $\pm \sqrt{S}$ eigenvalues requires $\sqrt{S} \notin \mathbb{Q}$. At $m \in \{11, 20, 31, 44\}$, we have $S = 4m + 20 \in \{64, 100, 144, 196\} = \{8^2, 10^2, 12^2, 14^2\}$, so the regular branch remains open. In addition, the three non-square even orders $m \in \{12, 14, 16\}$ lie between our small-order even module ($m \in \{8, 10\}$) and our uniform compression modules ($m \ge 17$) and remain unproved here.
 \item \textbf{Even gap-six spectral overlaps:} Our verified \texttt{even\_degree\_reduction} theorem reduces all even $18 \le m \le 30$ to five surviving pairs: $(m, h) \in \{(24, 5), (24, 7), (26, 3), (26, 5), (30, 9)\}$, where the cubic sign-approximation interval overlaps an even signed multiplicity ($38$ at $m = 24$, $40$ at $m = 26$, and $42$ at $m = 30$).
 \item \textbf{Odd gap-six boundary:} Attempted spectral trace targets at odd gap six ($R(B_7, B_{13}) \le 41$ and $R(B_9, B_{15}) \le 49$) leave feasible clean-row trace profiles surviving; no odd gap-six upper bounds are claimed here.
-\item \textbf{Quadrilateral-book width-one cases and literature scope:} The three width-one windows $R(C_4, B_{21}) \in \{32, 33\}$, $R(C_4, B_{32}) \in \{45, 46\}$, and $R(C_4, B_{33}) \in \{46, 47\}$ reduce to the tight degree-defect profiles in Table~\ref{tab:c4-summary}, whose refutation or realization requires finer graph search or SAT encoding. Intermediate indices $n \in \{22, \dots, 28, 34\}$ are intentionally omitted pending direct inspection of \cite{ChenZZ7}.
-\item \textbf{Public-priority attribution for $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ (v1.1.0):} The exact values $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ were previously established by \texttt{latenights054} \cite{Latenights2026} (Zenodo, DOI~\texttt{10.5281/\allowbreak zenodo.25510270}, published December~22, 2026 at 02:08:10~UTC, fifteen hours before our v1.0.0 upload) using lower-bound constructions due to \texttt{laserbear}. We retain our Lean proofs in \texttt{Gap5ClosureEven} as independent derivations and exclude both values from our numerical novelty claims.
-\item \textbf{Public-priority withdrawal on six lower bounds:} During our search on December 22, 2026, our orbit search independently produced valid witnesses for six catalogued lower bounds ($R(B_5, B_{15}) \ge 39$, $R(B_6, B_{15}) \ge 41$, $R(B_6, B_{18}) \ge 46$, $R(B_7, B_{12}) \ge 38$, $R(B_8, B_{19}) \ge 53$, and $R(B_{10}, B_{20}) \ge 58$). Upon live pre-lock inspection of \texttt{daniel-munro/leaps-in-bounds}, we detected pending pull request \#668 submitted earlier the same day by \texttt{akfldk1028} covering all six bounds, and therefore withdrew all six from our record claims and certificate pack, crediting \texttt{akfldk1028} for $R(B_7, B_{12}) \ge 38$.
+\item \textbf{Quadrilateral-book width-one cases and literature scope:} Among our three width-one windows, $R(C_4, B_{21}) = 32$ was already closed by Boza \cite{Boza2026} (Corollary~5.2; and subsequently independently confirmed by Lean+SAT in our December~23 companion paper) and is retired as an open target. The remaining two windows $R(C_4, B_{32}) \in \{45, 46\}$ and $R(C_4, B_{33}) \in \{46, 47\}$ reduce to the tight degree-defect profiles in Table~\ref{tab:c4-summary}. Intermediate indices $n \in \{22, \dots, 28, 34\}$ were settled by Boza \cite{Boza2026} (Table~2 and Corollaries~4.2--4.4; see also \cite{ChenZZ7}).
+\item \textbf{Public-priority attribution for $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ (v1.1.0):} Both exact values were previously established by \texttt{latenights054} \cite{Latenights2026} (Zenodo, DOI~\texttt{10.5281/\allowbreak zenodo.25510270}, published December~22, 2026 at 02:08:10~UTC, fifteen hours before our v1.0.0 upload) using lower-bound constructions due to \texttt{laserbear}. We retain our Lean proofs in \texttt{Gap5ClosureEven} as independent derivations and exclude both values from our numerical novelty claims.
+\item \textbf{Public-priority withdrawal on six lower bounds:} During our search on December~22, 2026, our orbit search independently produced valid witnesses for six catalogued lower bounds ($R(B_5, B_{15}) \ge 39$, $R(B_6, B_{15}) \ge 41$, $R(B_6, B_{18}) \ge 46$, $R(B_7, B_{12}) \ge 38$, $R(B_8, B_{19}) \ge 53$, and $R(B_{10}, B_{20}) \ge 58$; \texttt{laserbear} later raised $R(B_{10}, B_{20}) \ge 59$ in PR~\#773). Upon live pre-lock inspection of \texttt{daniel-munro/leaps-in-bounds}, we detected PR~\#668 submitted earlier the same day by \texttt{akfldk1028} covering all six bounds and withdrew all six from our record claims and certificate pack, crediting \texttt{akfldk1028} for $R(B_7, B_{12}) \ge 38$.
+\item \textbf{Revision Note (v1.2.0, December 26, 2026) and Acknowledgements:} Following correspondence from Luis Boza Prieto bringing his August~24, 2026 preprint \cite{Boza2026} to our attention, revision \texttt{v1.2.0} updates the priority counts from \texttt{v1.1.0}'s $(9, 45)$ to $7$ new exact advances ($+ 4$ independent confirmations) and $43$ new strict upper bounds ($50$ Lean upper bounds total), reclassifies $R(C_4, B_{29}) = 42$ and $R(C_4, B_{30}) = 43$ as confirmations of Boza Corollary~5.2, credits Boza Corollary~4.4 for the lower bounds on $B_{29..33}$ and Boza Table~2 for $B_{22..28,34}$ and $B_{33} \in \{46,47\}$, credits \texttt{suitedaces} \cite{Suitedaces2026}, Waddle \cite{Waddle2026}, and Jain \cite{Jain2026} alongside Boza Corollary~3.2 for implying $R(C_4, B_{32}) \le 46$, notes Chen and Zhong's later independent unrefereed claim for $R(C_4, B_{31}) = 44$ \cite{ChenZhong2026}, retires $B_{21}$ from open targets, corrects the two Henriksson bibliography titles verbatim \cite{Henriksson2026a,Henriksson2026b}, and regenerates Figure~1 and the visual proof card. All $13$ Lean modules, $2$ Leaps adapters, $12$ witness files, \texttt{scripts/verify\_all.py}, and \texttt{receipts/verification\_receipt.json} remain byte-identical to \texttt{v1.0.0} and \texttt{v1.1.0}. We thank Luis Boza Prieto for his correspondence.
 \end{enumerate}
 
 \section{Related Work}
 
 \textbf{Book Ramsey numbers.} Rousseau and Sheehan \cite{RoS1} initiated systematic study of $R(B_m, B_n)$, establishing the diagonal Paley equality $R(B_n, B_n) = 4n + 2$ whenever $4n + 1$ is a prime power and proving the general upper bound $R(B_m, B_n) \le 2(m + n + 1)$ for $2(m + n) + 1 > (n - m)^2 / 3$. Nikiforov and Rousseau \cite{NiRo3} collected strongly regular exact values (Table~IXb of Radziszowski's Dynamic Survey \cite{DS1rev18}) and proved the off-diagonal asymptotic $R(B_m, B_n) = 2n + 3$ for $n \ge c m$. Recent work proved $R(B_{n-2}, B_n) \le 4n - 3$ for every $n \ge 3$ with $n \ne 6$ (with equality when a suitable symmetric Hadamard matrix exists) \cite{DaiLin2026}, established $R(B_{n-1}, B_n) = 4n - 1$ for several infinite families of $n$ \cite{ChungWesley2026} (while the full gap-one conjecture remains listed as open in \cite{DS1rev18}, \S 5.3(h)), and advanced small-parameter lower bounds via two-block polycirculant search \cite{LidMPV,We2}. Our prior work \cite{HamiltonPaper2} proved $R(B_8, B_{14}) \le 45$ and $R(B_{10}, B_{16}) = 53$; the present paper extends that framework across thirty-seven gap-five orders and seven higher even gap-six orders.
 
-\textbf{Quadrilateral-book Ramsey numbers.} Faudree, Rousseau, and Sheehan \cite{FRS7} established the foundational polarity lower bounds and iterated-function upper bounds for $R(C_4, B_n)$, while Tse \cite{Tse1} determined early exact values computationally. Li, Lin, and Peng \cite{LiLP} proved $R(C_4, B_{(m-1)^2 + t - 2}) \le m^2 + t$ for $m \ge 4$ and $0 \le t \le m - 1$, settling infinitely many prime-power cases while leaving gaps such as $n \in \{29, \dots, 33\}$ open. Boza and Radziszowski \cite{BoRa} proved $R(C_4, B_n) \le S(n) + \lceil \sqrt{S(n)} \rceil + 1$ in terms of star-quadrilateral Ramsey numbers $S(n) = R(C_4, K_{1,n})$ tabulated in \cite{WuSR,Boza8,DS1rev18}. Our shifted fifth-moment polynomial analysis draws methodological inspiration from the public repository \texttt{zach7036/c4-star-ramsey} (which presents an online preprint proof of $R(C_4, K_{1,39}) = 46$, implying $R(C_4, B_{32}) \le 46$ via star transfer) and removes all dependence on external $S(n)$ axioms.
+\textbf{Quadrilateral-book Ramsey numbers.} Faudree, Rousseau, and Sheehan \cite{FRS7} established the foundational polarity lower bounds and iterated-function upper bounds for $R(C_4, B_n)$, while Tse \cite{Tse1} determined early exact values computationally. Li, Lin, and Peng \cite{LiLP} proved $R(C_4, B_{(m-1)^2 + t - 2}) \le m^2 + t$ for $m \ge 4$ and $0 \le t \le m - 1$, leaving the gap $n \in \{29, \dots, 33\}$. Boza and Radziszowski \cite{BoRa} proved $R(C_4, B_n) \le S(n) + \lceil \sqrt{S(n)} \rceil + 1$ in terms of star-quadrilateral Ramsey numbers $S(n) = R(C_4, K_{1,n})$ tabulated in \cite{WuSR,Boza8,DS1rev18}. Boza \cite{Boza2026} sharpened this framework in August~2026, closing $B_{21} = 32$, $B_{29} = 42$, $B_{30} = 43$, and $B_{22..28,34}$ and leaving $B_{31} \in [44, 45]$, $B_{32} \in [45, 47]$, and $B_{33} \in [46, 47]$; unrefereed star-Ramsey proofs of $R(C_4, K_{1,39}) = 46$ by \texttt{suitedaces} \cite{Suitedaces2026}, Waddle \cite{Waddle2026}, and Jain \cite{Jain2026} then implied $R(C_4, B_{32}) \le 46$ via Boza Corollary~3.2. Our shifted fifth-moment polynomial analysis draws methodological inspiration from Waddle's \texttt{zach7036/c4-star-ramsey} \cite{Waddle2026} and removes all dependence on external $S(n)$ axioms, closing $R(C_4, B_{31}) = 44$ (also claimed independently one day later by Chen and Zhong \cite{ChenZhong2026}, unrefereed).
 
-\textbf{Formalized Ramsey certificates.} Community verification benchmarks such as \texttt{leaps-in-bounds} pair explicit \texttt{graph6} lower-bound witnesses (including the $B(8,13)$, $B(9,14)$, and $B(10,15)$ witnesses submitted by \texttt{laserbear}, the Royle--Holt vertex-transitive census \cite{RoyleHolt2020}, the $B(7,12) \ge 37$ witness of \texttt{iFrav} and \texttt{himin397}, and the pending $B(7,12) \ge 38$ witness of \texttt{akfldk1028}) with machine-checked Lean~4 upper-bound proofs. Our archive supplies direct \texttt{LeapsInBounds.\allowbreak BookRamsey.\allowbreak UpperBound} adapters and certificate files under \texttt{leaps\_certificates/} for all four catalogued gap-five upper bounds alongside standalone reproducible verification scripts.
+\textbf{Formalized Ramsey certificates.} Community verification benchmarks such as \texttt{leaps-in-bounds} pair explicit \texttt{graph6} lower-bound witnesses (including the $B(8,13)$, $B(9,14)$, and $B(10,15)$ witnesses submitted by \texttt{laserbear}, the Royle--Holt vertex-transitive census \cite{RoyleHolt2020}, the $B(7,12) \ge 37$ witness of \texttt{iFrav} and \texttt{himin397}, and the $B(7,12) \ge 38$ witness of \texttt{akfldk1028}) with machine-checked Lean~4 upper-bound proofs. Our archive supplies direct \texttt{LeapsInBounds.\allowbreak BookRamsey.\allowbreak UpperBound} adapters and certificate files under \texttt{leaps\_certificates/} for all four catalogued gap-five upper bounds alongside standalone reproducible verification scripts.
 
 \section{Conclusion and Discussion}
 
-We have established nine new exact Ramsey numbers (plus two independent derivations of $R(B_8, B_{13}) = 43$ and $R(B_{10}, B_{15}) = 51$ credited to \texttt{latenights054} \cite{Latenights2026}), forty-five new unconditional strict upper-bound improvements ($35 + 7 + 3$, plus $2$ independent gap-five bounds), and fifty machine-checked Lean~4.33.1 upper bounds across gap-five books, even gap-six books, and quadrilateral-book graphs, paired with twelve archived explicit witness graphs (six verified both in Lean and Python, six dual-verified in Python) and two externally credited lower bounds. All fifty formal upper bounds and all three quadrilateral-book exact equalities compile with zero warnings, depend only on standard axioms, and pass standalone \texttt{leanchecker} verification.
+We have supplied fifty machine-checked Lean~4.33.1 upper bounds across gap-five books, even gap-six books, and quadrilateral-book graphs, establishing forty-three new unconditional strict upper-bound improvements at release ($35 + 7 + 1$) and seven new exact Ramsey values (six solo off-diagonal book values plus $R(C_4, B_{31}) = 44$), alongside four independent exact confirmations ($B_8, B_{13}$ and $B_{10}, B_{15}$ by \texttt{latenights054}; $C_4, B_{29}$ and $C_4, B_{30}$ by Boza), two confirmed $C_4$-book windows ($B_{32}, B_{33}$), and one weaker self-contained window ($B_{21}$), paired with twelve archived explicit witness graphs (six verified both in Lean and Python, six dual-verified in Python) and two externally credited book lower bounds. Combined with Henriksson's seventeen downstream cyclic lower-bound witnesses \cite{Henriksson2026a,Henriksson2026b}, our forty-three priority-qualified upper bounds yield twenty-four exact values ($6$ solo book, $17$ paired with Henriksson, plus the $R(C_4, B_{31}) = 44$ upper-bound closure) and nineteen remaining upper-only bounds. All fifty formal upper bounds and all three quadrilateral-book exact equalities compile with zero warnings, depend only on standard axioms, and pass standalone \texttt{leanchecker} verification.
 
-Three concrete directions follow directly from our residual obstructions. First, resolving the four perfect-square gap-five orders $m \in \{11, 20, 31, 44\}$ will require eliminating regular graphs when $\sqrt{S} \in \mathbb{Z}$, while closing $m \in \{12, 14, 16\}$ will bridge the small-order spectral and large-order compression regimes. Second, further orbit-tabu search (including extending beyond our $128$-bit bitmask ceiling for orders $m \ge 30$) can convert many of our thirty-two remaining gap-five upper bounds ($m \in \{7, 9\}$ and thirty orders in $17 \le m \le 50$) and four remaining even gap-six upper bounds ($m \in \{12, 20, 22, 28\}$) into exact values. Third, our sharp degree-defect profiles for $R(C_4, B_{21}) \in \{32, 33\}$, $R(C_4, B_{32}) \in \{45, 46\}$, and $R(C_4, B_{33}) \in \{46, 47\}$ narrow each remaining case to at most four explicit degree counts, providing clean finite targets for symmetry-broken SAT refutation or polarity-perturbation construction.
+Three concrete directions follow directly from our residual obstructions. First, resolving the four perfect-square gap-five orders $m \in \{11, 20, 31, 44\}$ will require eliminating regular graphs when $\sqrt{S} \in \mathbb{Z}$, while closing $m \in \{12, 14, 16\}$ will bridge the small-order spectral and large-order compression regimes. Second, further orbit-tabu search (extending beyond our $128$-bit bitmask ceiling for orders $m \ge 35$) can convert our remaining seventeen upper-only gap-five orders ($m \in \{7, 9, 35..43, 45..50\}$) and two upper-only even gap-six orders ($m \in \{12, 28\}$) into exact values. Third, our sharp degree-defect profiles for $R(C_4, B_{32}) \in \{45, 46\}$ and $R(C_4, B_{33}) \in \{46, 47\}$ narrow each remaining open case to four explicit degree counts, providing clean finite targets for symmetry-broken SAT refutation or polarity-perturbation construction.
 
 {\small
 \begin{thebibliography}{99}
@@ -367,15 +379,35 @@ L.~Dai and Q.~Lin,
 Book Ramsey numbers via algebraic constructions,
 preprint, \texttt{arXiv:2606.07214} (2026).
 
+\bibitem{Suitedaces2026}
+\texttt{suitedaces},
+\emph{\texttt{ramsey-c4-star39}: proof of $R(C_4, K_{1,39}) = 46$},
+GitHub repository (unrefereed, July~24, 2026).
+
+\bibitem{Waddle2026}
+Z.~Waddle (\texttt{zach7036}),
+\emph{\texttt{c4-star-ramsey}: shifted spectral proofs for $R(C_4, K_{1,n})$},
+GitHub repository (unrefereed, August~1, 2026).
+
+\bibitem{Boza2026}
+L.~Boza,
+On Quadrilateral--Book Ramsey Numbers,
+Zenodo preprint, DOI: \texttt{10.5281/zenodo.22086492} (August~24, 2026).
+
 \bibitem{ChungWesley2026}
 S.~Chung and W.~J.~Wesley,
 Constructions for nearly diagonal book Ramsey numbers,
 preprint, \texttt{arXiv:2610.36522} (2026).
 
+\bibitem{Jain2026}
+B.~Jain,
+Exact values of $R(C_4, K_{1,n})$ via spectral obstructions,
+Zenodo preprint, DOI: \texttt{10.5281/zenodo.24768980} (unrefereed, December~3, 2026).
+
 \bibitem{HamiltonPaper2}
 C.~Hamilton,
-Exact quadrilateral-book and even-gap book Ramsey values with pure-kernel Lean~4 proofs,
-Zenodo archive, DOI: \texttt{10.5281/zenodo.25504249} (2026).
+Quadrilateral--book confirmations and even-gap book bounds with Lean~4, SAT, and graph witnesses,
+Zenodo Concept DOI: \texttt{10.5281/zenodo.25504248} (\texttt{v1.2.0}: \texttt{10.5281/zenodo.25657399}, December~2026).
 
 \bibitem{Latenights2026}
 \texttt{latenights054},
@@ -384,13 +416,18 @@ Zenodo preprint, DOI: \texttt{10.5281/zenodo.25510270} (December~22, 2026, 02:08
 
 \bibitem{Henriksson2026a}
 A.~Henriksson,
-Seven new exact off-diagonal book Ramsey numbers via two-block cyclic constructions,
+Seven book Ramsey numbers at a difference of five pages,
 Zenodo preprint, DOI: \texttt{10.5281/zenodo.25566031} (December~23, 2026).
 
 \bibitem{Henriksson2026b}
 A.~Henriksson,
-Ten further exact gap-five and gap-six book Ramsey numbers from cyclic lower bounds,
+Two cyclic blocks for book Ramsey numbers at gaps five and six,
 Zenodo preprint, DOI: \texttt{10.5281/zenodo.25566059} (December~23, 2026).
+
+\bibitem{ChenZhong2026}
+Y.~Chen and Y.~Zhong,
+Exact Ramsey numbers for a quadrilateral versus a book with $q^2 - q + 1$ pages,
+GitHub repository \texttt{ChenDuan01/ramsey-quadrilateral-books} (unrefereed, December~23, 2026).
 
 \end{thebibliography}
 }
