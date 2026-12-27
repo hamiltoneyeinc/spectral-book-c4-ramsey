@@ -1,23 +1,12 @@
 cff-version: 1.2.0
-message: "If you use these Lean 4 proofs, witnesses, or preprint, please cite this archive."
+message: "If you use this software or formal proof archive, please cite it using the metadata below."
 type: software
 title: "Exact Book and Quadrilateral-Book Ramsey Numbers via Spectral Moment Obstructions and Formal Verification"
-version: "1.2.0"
-date-released: 2026-12-26
-doi: "10.5281/zenodo.25657400"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25536722"
-    description: "Zenodo concept DOI (all versions)"
-  - type: doi
-    value: "10.5281/zenodo.25657400"
-    description: "Zenodo v1.2.0 DOI"
 authors:
-  - family-names: Hamilton
-    given-names: Christopher
-    email: christopherhamiltonresearch@gmail.com
+  - family-names: "Hamilton"
+    given-names: "Christopher"
     orcid: "https://orcid.org/0009-0007-5367-8615"
-    affiliation: "Independent Researcher"
+doi: "10.5281/zenodo.25657400"
+date-released: "2026-12-22"
+url: "https://hamiltoneyeinc.github.io/posts/spectral-book-c4-ramsey-20261222/"
 repository-code: "https://github.com/hamiltoneyeinc/spectral-book-c4-ramsey"
-url: "https://doi.org/10.5281/zenodo.25657400"
-license: MIT
